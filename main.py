@@ -1,6 +1,13 @@
 from pathlib import Path
 
-joke = "My code passed every test, so we promoted it to production. Turns out the tests were its parents."
-output = Path("/output/entry.txt")
-output.parent.mkdir(parents=True, exist_ok=True)
-output.write_text(joke, encoding="utf-8")
+JOKE = "My code passed every test, so we promoted it to production. Turns out the tests were its parents."
+ENTRY_FILE = Path("/output") / "entry.txt"
+
+
+def write_entry(destination: Path) -> None:
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    destination.write_text(JOKE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write_entry(ENTRY_FILE)
